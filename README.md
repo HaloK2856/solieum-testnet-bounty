@@ -19,6 +19,19 @@ The four tasks:
 All coins used here are testnet coins with no value. Nothing in this repository is mainnet
 advice or a claim about any token.
 
+## Demo video
+
+A two-minute walkthrough of the repository and the deployed program:
+[`demo/solieum-demo.mp4`](demo/solieum-demo.mp4) (also as
+[`demo/solieum-demo.webm`](demo/solieum-demo.webm)). The recording is scripted in
+[`demo/record-demo.mjs`](demo/record-demo.mjs) and drives the public GitHub and explorer
+pages in headless Chromium, so every frame shows the real pages.
+
+Chapters: repository home · README (Task 1 transfers and the refused transaction) ·
+`builder_log.cradle` · `program-info.md` · the program on the Solieum explorer (executable,
+6 transactions) · the `Init` test transaction and its state account · the fixed
+`value_drain.cradle` · the friction report.
+
 ## Task 1 — testnet transfers
 
 The script in `transfer-script/transfer.mjs` uses `@solana/web3.js` 1.x against
