@@ -1,0 +1,20 @@
+{
+  "network": "solieum-devnet",
+  "chainId": 1111,
+  "rpc": "https://rpc.devnet.solieum.com/solana",
+  "explorer": "https://explorer.solieum.com",
+  "genesisHash": "BDzruKdjEn6zXAvChXmVqfmm9qcKX73kj1mmsecRQmh8",
+  "deployer": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+  "program": "9CGdMW3WvjFWJ8fuHSTxPhACP8NjaAnLEH6NoVJBZLUh",
+  "programData": "BJnuv2pANCTfoCqjATbzaTanQQNGgjgVU613jiyxFVSp",
+  "programUrl": "https://explorer.solieum.com/address/9CGdMW3WvjFWJ8fuHSTxPhACP8NjaAnLEH6NoVJBZLUh",
+  "elfBytes": 12080,
+  "elfSha256": "bf43e67e7f387c5ea1981da93539679cb22e6cc8d2c39995227813f77ff96fdc",
+  "transactions": [],
+  "startedAt": "2027-01-01T08:07:22.979Z",
+  "alreadyDeployed": true,
+  "finishedAt": "2027-01-01T08:07:23.154Z",
+  "executable": true,
+  "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+  "balanceAfter": 9913565780
+}
