@@ -178,6 +178,7 @@ async function main() {
   const existing = await connection.getAccountInfo(program.publicKey, "processed");
   if (existing?.executable) {
     console.log("Program is already deployed and executable; nothing to do.");
+    results.alreadyDeployed = true;
   } else {
     const needed = rentBuffer + rentProgramdata + rentProgram + 5_000_000;
     if (balance < needed) {
@@ -266,11 +267,16 @@ async function main() {
     if (!info?.executable) throw new Error("program account is not executable after deploy");
     console.log(`   program executable: ${info.executable}, owner ${info.owner.toBase58()}`);
 
-    // 4. Close the buffer and get its rent back.
-    const close = await send(connection, payer, (tx) => {
-      tx.add(closeIx(buffer.publicKey, payer.publicKey, payer.publicKey));
-    });
-    record("closeBuffer", close);
+    // 4. Close the buffer and get its rent back. The deploy step already moves
+    // the buffer's lamports out on this chain, so a failed close is not fatal.
+    try {
+      const close = await send(connection, payer, (tx) => {
+        tx.add(closeIx(buffer.publicKey, payer.publicKey, payer.publicKey));
+      });
+      record("closeBuffer", close);
+    } catch (error) {
+      console.log(`buffer close skipped: ${error.message.split("\n")[0]}`);
+    }
   }
 
   results.finishedAt = new Date().toISOString();
