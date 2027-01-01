@@ -1,0 +1,46 @@
+name: deploy-program
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "contract/deploy-program.mjs"
+      - "contract/package.json"
+      - ".github/workflows/deploy-program.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contract
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Deploy BuilderLog to Solieum devnet (chain 1111)
+        run: node deploy-program.mjs
+
+      - name: Commit program-id.txt and deploy-results.json
+        if: always()
+        working-directory: .
+        run: |
+          if [ -f contract/program-id.txt ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add contract/program-id.txt contract/deploy-results.json
+            git diff --cached --quiet || {
+              git commit -m "Deploy BuilderLog to Solieum devnet"
+              git pull --rebase origin "${GITHUB_REF_NAME}"
+              git push
+            }
+          fi
