@@ -5,6 +5,21 @@ from an iPhone using Solve · Cradle Studio in the browser, the Solieum faucet a
 and GitHub Actions for the Node and Rust builds (no local terminal). Everything below was
 hit while doing the tasks in this repository. No security issues are included here.
 
+## The short list
+
+Highest impact first, so the rest of the page can be read in priority order:
+
+1. **Cradle Studio's hosted Solana build fails** — the worker has no `cargo-build-sbf`, so
+   every Solana build from the Studio ends there (§1).
+2. **A phone browser cannot connect a wallet to the Studio** — only an injected provider
+   works, so it has to be the wallet's own in-app browser (§2), and the Studio guide says a
+   Solieum chain cannot be deployed by a transaction while the devnet deploys them (§4).
+3. **The devnet's upgradeable loader refuses `Close` on the deploy buffer** after
+   `DeployWithMaxDataLen`, so a scripted deploy must treat that step as optional (§7).
+4. **The two RPC URLs answer in different shapes**, and `getAccountInfo` errors on accounts
+   over 128 bytes unless an encoding is passed (§5).
+5. The rest: a stale "Active file" label (§3) and small mismatches and papercuts (§6).
+
 ## 1. Cradle Studio's hosted Solana build is switched on but has no compiler
 
 The Solieum build box says **"☁ hosted build · deploy in-browser"**, so it looks ready, but
@@ -56,7 +71,9 @@ go to download pages, not to a mobile connection flow.
 
 Workaround: open Cradle Studio inside Phantom's (or Backpack's) built-in browser, where the
 provider is injected. (That is a different browser profile, so the Studio workspace you built
-in Safari is not there — I had to re-create the file in that browser too.)
+in Safari is not there — I had to re-create the file in that browser too.) For the deploy
+itself I ended up sending it from a Node script against the same loader instead of the
+Studio button — §7 has that path and what it hit.
 
 ## 3. Compiler panel shows a stale "Active file"
 
