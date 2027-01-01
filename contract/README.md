@@ -60,8 +60,12 @@ State account: **73 bytes** — owner (32) · total u64 LE (8) · last (32) · `
 
 ## Deployment (Solieum public devnet, chain 1111)
 
-Deployed from my wallet in Cradle Studio's **Solieum Devnet (1111)** cluster using the
-built `.so`. Program address and explorer links are recorded in
+Deployed with [`deploy-program.mjs`](deploy-program.mjs) and the upgradeable BPF loader
+(`createBuffer` → `Write` chunks → `DeployWithMaxDataLen`) from the faucet wallet in
+`transfer-script/payer.json`, which holds test SEU from the devnet faucet. The deploy ran in
+GitHub Actions (`.github/workflows/deploy-program.yml`). The program address is in
+[`program-id.txt`](program-id.txt), the deploy transaction in
+[`deploy-results.json`](deploy-results.json), and the explorer links in
 [`program-info.md`](program-info.md).
 
 ## Test transactions
@@ -69,6 +73,6 @@ built `.so`. Program address and explorer links are recorded in
 `test-program.mjs` creates a fresh state account (Init) and then sends `checkIn(101)`,
 `checkIn(202)`, `checkIn(303)` and `reset()` to the deployed program on chain 1111, reading
 the state back after each transaction. It runs in GitHub Actions
-(`.github/workflows/contract-test-txs.yml`) once `program-id.txt` is present. The recorded
+(`.github/workflows/contract-test-txs.yml`) when `program-id.txt` is present. The recorded
 run is in [`test-results.json`](test-results.json) and linked from
 [`program-info.md`](program-info.md).

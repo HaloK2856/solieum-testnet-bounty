@@ -84,7 +84,33 @@ The payer's balance was 93,985,000 lamports before the attempt and 93,985,000 af
 It compiles in Solve · Cradle Studio (Solieum mode) with a clean USVE report: **0 findings**,
 security gate passed. Generated artifacts and the build are in [`contract/build/`](contract/build/).
 
-<!-- RESULTS-TASK-2 -->
+### Deployed on Solieum devnet (chain 1111)
+
+- Program: [`9CGdMW3WvjFWJ8fuHSTxPhACP8NjaAnLEH6NoVJBZLUh`](https://explorer.solieum.com/address/9CGdMW3WvjFWJ8fuHSTxPhACP8NjaAnLEH6NoVJBZLUh)
+- Deploy transaction: [`GM3QucXU…oFqZmVte`](https://explorer.solieum.com/tx/GM3QucXU1khazqhF11vPX8AFgjmHPYXEPQP7icRXm3GJvNCGvzFg7ThuvD5qmuWoNZ4fzwo7T7ihoGnoFqZmVte) — block 3140
+- Program owner: `BPFLoaderUpgradeab1e11111111111111111111111`
+
+The deployed `.so` is the one built in GitHub Actions (`contract/build/out/builder_log.so`,
+12,080 bytes). It was put on chain with
+[`contract/deploy-program.mjs`](contract/deploy-program.mjs) — `@solana/web3.js` against the
+devnet RPC, using the upgradeable BPF loader (`createBuffer` → 15 `Write` chunks →
+`DeployWithMaxDataLen`) — run by `.github/workflows/deploy-program.yml` from a wallet
+holding test SEU from the devnet faucet.
+
+### Test transactions
+
+| # | Instruction | Block | Transaction | State after |
+|---|---|---|---|---|
+| 1 | `Init` | 3141 | [`3Gt5ZsqH…2hfLC72`](https://explorer.solieum.com/tx/3Gt5ZsqH3D535q45mDxnBLv69wm18DjCS2doH1A6dvofz5KXEaF9G3ftzSEdVNJYvt6ruXEvrw7PiAEiU2hfLC72) | initialized, total 0 |
+| 2 | `checkIn(101)` | 3142 | [`27pYz6iE…fcHm42T`](https://explorer.solieum.com/tx/27pYz6iEZjHpfjGjn7Y9LXkpYca8Pop6C1qfKjvYCFy4BJ9Gh77qg5Zvo5pAYnY3YcPuJnyZ3VHMCzRmbfcHm42T) | total 1 |
+| 3 | `checkIn(202)` | 3143 | [`2wzwzLmw…n3vJPsh`](https://explorer.solieum.com/tx/2wzwzLmwyBrv4ydtMDr81MLHoC8CkJ9kvySs5bN3v3vtMwMPJhczpmaYFnWp3qieMRUdeqgZWEobmFTJ9n3vJPsh) | total 2 |
+| 4 | `checkIn(303)` | 3144 | [`4iHQgQ5m…F3FxxRa`](https://explorer.solieum.com/tx/4iHQgQ5m2kpZAo7nyRKFkj6kf4QctVLVPeczx4q5vMSa9Fn2ZsHkvd6DP48HCh7qAcQPtfz1YjWmoVe4kF3FxxRa) | total 3 |
+| 5 | `reset()` | 3145 | [`JaiPwBfL…XijMiJ9`](https://explorer.solieum.com/tx/JaiPwBfLnPJT9kFk2Dizk42f4avVJ9wUS4VRJJ5xLxbetiA6shjo7TVDix4bZyPwSWmMX81W7cWPJk7aXijMiJ9) | total 0 |
+
+All five are confirmed on chain 1111 and the state was read back after each one. Links,
+the state account, and the deploy details are in [`contract/program-info.md`](contract/program-info.md);
+the raw records are in [`contract/deploy-results.json`](contract/deploy-results.json) and
+[`contract/test-results.json`](contract/test-results.json).
 
 ## Task 3 — fixed `value_drain.cradle`
 

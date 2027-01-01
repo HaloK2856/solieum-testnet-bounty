@@ -140,6 +140,38 @@ program's state account back from my test client.
   `getBatchDetail`) is the place to get block and settlement details when you need them for
   the write-up.
 
+## 7. Deploying from a script instead: the buffer's `Close` fails after `DeployWithMaxDataLen`
+
+Because the Studio's deploy needs an injected wallet (#2), I put the program on devnet 1111
+from a Node script instead: `@solana/web3.js` against
+`https://rpc.devnet.solieum.com/solana`, the upgradeable loader, in the same order the Studio
+uses — create the buffer and `InitializeBuffer`, 15 `Write` instructions of 850 bytes for the
+12,080-byte `.so`, then `DeployWithMaxDataLen`. That worked: the program account comes out
+owned by `BPFLoaderUpgradeab1e11111111111111111111111` and executable, and the five
+transactions in `test-results.json` run against it.
+
+The follow-up `Close` on the buffer account is refused at admission:
+
+```
+Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]
+Program BPFLoaderUpgradeab1e11111111111111111111111 failed: invalid account data for instruction
+```
+
+`DeployWithMaxDataLen` appears to drain the buffer already, so the account is empty by the
+time `Close` looks at it. Nothing on the page says the buffer is consumed by the deploy; a
+deploy script that closes the buffer to get its rent back will fail there. The refusal is
+free and leaves no signature, and treating it as non-fatal is all it takes.
+
+Two smaller things on the same path:
+
+- `DeployWithMaxDataLen` expects the `Rent` and `Clock` sysvar accounts and the upgrade
+  authority as a signer, and the program account must already exist (created in the same
+  transaction as the deploy instruction works). This is only in the SDK source, not in the
+  Studio guide.
+- Rent is not collected on this chain (the explorer says so), yet the loader still requires
+  the programdata account to be funded for the rent-exempt minimum, so the deployer needs a
+  few tenths of SEU in the wallet before deploying.
+
 ## What worked well
 
 - The testnet faucet sent 0.1 SOL immediately, no captcha; the devnet faucet's 10 SEU arrived
