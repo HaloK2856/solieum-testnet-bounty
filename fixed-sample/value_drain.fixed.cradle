@@ -1,0 +1,32 @@
+// CradleScript — fixed value_drain USVE demo.
+//
+// Original bug: drain() sent native value to any address with no caller check
+// and no pool accounting, so anyone could empty the contract.
+// Fix: owner-only guard, checked pool accounting before the payout, and events.
+
+blueprint ValueDrain {
+    store {
+        owner: address protected = sender;
+        pool: amount = 0;
+    }
+
+    setup {}
+
+    signal Funded(by: address, amount: amount);
+    signal Drained(to: address, amount: amount);
+
+    funded action fund() {
+        pool = checked_add(pool, received);
+        announce Funded(sender, received);
+    }
+
+    action drain(to: address, amount: amount) {
+        ensure(sender == owner, NotOwner);
+        ensure(pool >= amount, Insufficient);
+        pool = checked_sub(pool, amount);
+        dispatch(to, amount);
+        announce Drained(to, amount);
+    }
+
+    read action available() -> amount { give pool; }
+}

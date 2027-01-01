@@ -1,0 +1,31 @@
+// CradleScript — a small on-chain build log for the Solieum testnet bounty.
+// Anyone can check in with a note number; the owner can reset the round.
+// One source -> EVM + Solana through Solve · Cradle.
+
+blueprint BuilderLog {
+    store {
+        owner: address protected = sender;
+        total: u64 = 0;
+        last: address = sender;
+    }
+
+    setup {}
+
+    signal CheckedIn(builder: address, note: u64, total: u64);
+    signal RoundReset(by: address);
+
+    action checkIn(note: u64) {
+        total = checked_add(total, 1);
+        last = sender;
+        announce CheckedIn(sender, note, total);
+    }
+
+    action reset() {
+        ensure(sender == owner, NotOwner);
+        total = 0;
+        announce RoundReset(sender);
+    }
+
+    read action totalCheckIns() -> u64 { give total; }
+    read action lastBuilder() -> address { give last; }
+}

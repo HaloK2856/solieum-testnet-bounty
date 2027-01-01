@@ -1,0 +1,52 @@
+name: build-program
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "contract/builder_log.cradle"
+      - "contract/build/Cargo.toml"
+      - "contract/build/src/lib.rs"
+      - ".github/workflows/build-program.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-build-sbf 4.6.0
+        run: cargo install cargo-build-sbf --version 4.6.0 --locked
+
+      - name: Build the SBF program for Solieum's 1.18 runtime (SBPF v0)
+        working-directory: contract/build
+        run: |
+          mkdir -p out
+          cargo build-sbf --arch v0 2>&1 | tee out/build.log
+          ls -l target/deploy
+
+      - name: Copy artifact and hash it
+        working-directory: contract/build
+        run: |
+          cp target/deploy/builder_log.so out/builder_log.so
+          sha256sum out/builder_log.so | tee out/builder_log.so.sha256
+          ls -l out
+
+      - name: Commit build output
+        if: always()
+        run: |
+          if [ -f contract/build/out/builder_log.so ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add contract/build/out/builder_log.so contract/build/out/builder_log.so.sha256 contract/build/out/build.log
+            git diff --cached --quiet || {
+              git commit -m "Build BuilderLog SBF program"
+              git push
+            }
+          fi

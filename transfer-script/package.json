@@ -1,0 +1,16 @@
+{
+  "name": "solieum-testnet-transfers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Solieum public testnet (chain 6666) transfer demo with @solana/web3.js",
+  "scripts": {
+    "start": "node transfer.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4"
+  }
+}

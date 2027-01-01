@@ -1,0 +1,46 @@
+name: testnet-transfers
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "transfer-script/transfer.mjs"
+      - "transfer-script/package.json"
+      - "transfer-script/payer.json"
+      - ".github/workflows/testnet-transfers.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: transfer-script
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run the testnet transfer script
+        run: node transfer.mjs
+
+      - name: Commit results.json
+        if: always()
+        working-directory: .
+        run: |
+          if [ -f transfer-script/results.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add transfer-script/results.json
+            git diff --cached --quiet || {
+              git commit -m "Record testnet transfer run"
+              git push
+            }
+          fi

@@ -1,0 +1,17 @@
+[package]
+name = "builder_log"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "builder_log"
+crate-type = ["cdylib"]
+
+[dependencies]
+solana-program = "=1.18.26"
+
+[profile.release]
+overflow-checks = true
+opt-level = "z"
+lto = true
+codegen-units = 1

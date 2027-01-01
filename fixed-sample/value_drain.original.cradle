@@ -1,0 +1,29 @@
+// CradleScript — deliberately VULNERABLE: an unauthorized value drain. `drain` sends native
+// value to an arbitrary address with no owner/role check and no accounting, so anyone can empty
+// the contract. USVE blocks it by default (VALUEOUT-001, HIGH). Secure counterpart: faucet.cradle (auth + accounting
+// + cooldown before `pay`). Verify it:  cradle verify examples/value_drain.cradle
+//   drain(): native value out with no authorization -> USVE-VALUEOUT-001
+
+blueprint ValueDrain {
+    store {
+        owner: address protected = sender;
+        pool: amount = 0;
+    }
+
+    setup {}
+
+    // ▸ action fund()  —  payable — accepts native value (`paid`); writes pool
+    funded action fund() {
+        pool = checked_add(pool, received);
+    }
+
+    // VULNERABLE: no `require(caller == owner, NotOwner)` guard and no pool accounting before the
+    // payout — any caller can send the contract's funds anywhere.
+    // ▸ action drain(to: address, amount: u64)  —  sends native value out
+    action drain(to: address, amount: u64) {
+        dispatch(to, amount);                       // VALUEOUT-001: unauthorized native value out
+    }
+
+    // ▸ action available()  —  view (read-only); returns amount
+    read action available() -> amount { give pool; }
+}
