@@ -32,14 +32,15 @@ jobs:
         working-directory: demo
         run: node record-demo.mjs
 
-      - name: Convert to mp4 when ffmpeg is available
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Convert to mp4
         working-directory: demo
         run: |
-          if command -v ffmpeg >/dev/null 2>&1; then
-            ffmpeg -y -loglevel error -i solieum-demo.webm \
-              -c:v libx264 -pix_fmt yuv420p -crf 30 -preset veryfast -movflags +faststart \
-              solieum-demo.mp4 || echo "mp4 conversion failed; keeping the webm only"
-          fi
+          ffmpeg -y -loglevel error -i solieum-demo.webm \
+            -c:v libx264 -pix_fmt yuv420p -crf 30 -preset veryfast -movflags +faststart \
+            solieum-demo.mp4 || echo "mp4 conversion failed; keeping the webm only"
           ls -lh
 
       - name: Commit the recording

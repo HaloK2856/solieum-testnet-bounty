@@ -1,8 +1,8 @@
 // Records the two-minute demo walkthrough of this submission.
 // Runs headless Chromium on GitHub Actions and writes demo/solieum-demo.webm.
 // The walkthrough: repo home -> README Task 1 -> BuilderLog source ->
-// program-info -> the program on explorer.solieum.com -> fixed sample ->
-// friction report.
+// program-info -> the program on explorer.solieum.com -> the Init test
+// transaction and the state account -> fixed sample -> friction report.
 
 import { chromium } from "playwright";
 import { mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
@@ -14,6 +14,9 @@ const REPO = "https://github.com/HaloK2856/solieum-testnet-bounty";
 const BLOB = `${REPO}/blob/main`;
 const PROGRAM_URL =
   "https://explorer.solieum.com/address/9CGdMW3WvjFWJ8fuHSTxPhACP8NjaAnLEH6NoVJBZLUh";
+const INIT_TX_URL =
+  "https://explorer.solieum.com/tx/3Gt5ZsqH3D535q45mDxnBLv69wm18DjCS2doH1A6dvofz5KXEaF9G3ftzSEdVNJYvt6ruXEvrw7PiAEiU2hfLC72";
+const STATE_URL = "https://explorer.solieum.com/address/BmqZtR7RetaALkfVp3Mu4ZQoKBrCJWTXZnHtciiZDPc2";
 const TMP_DIR = join(here, "video-tmp");
 
 mkdirSync(TMP_DIR, { recursive: true });
@@ -79,6 +82,15 @@ await scrollToText("EXECUTABLE", 5000);
 await scrollToText("Transactions (6)", 5500);
 await scrollToText("GM3QucXU", 5000);
 
+// 5b) the Init test transaction and the state account it created
+await open(INIT_TX_URL, 6500);
+await scrollToText("Success", 5500);
+await scrollBy(520, 7);
+await sleep(3000);
+await open(STATE_URL, 6000);
+await scrollToText("Transactions", 5500);
+await sleep(3000);
+
 // 6) the fixed vulnerable sample
 await open(`${BLOB}/fixed-sample/value_drain.fixed.cradle`, 5000);
 await scrollBy(520, 8);
@@ -86,6 +98,8 @@ await sleep(2500);
 
 // 7) the friction report
 await open(`${BLOB}/friction-report.md`, 5000);
+await scrollBy(900, 10);
+await sleep(6000);
 await scrollBy(900, 10);
 await sleep(5000);
 
