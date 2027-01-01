@@ -1,0 +1,92 @@
+{
+  "network": "solieum-devnet",
+  "chainId": 1111,
+  "rpc": "https://rpc.devnet.solieum.com/solana",
+  "explorer": "https://explorer.solieum.com",
+  "genesisHash": "BDzruKdjEn6zXAvChXmVqfmm9qcKX73kj1mmsecRQmh8",
+  "program": "9CGdMW3WvjFWJ8fuHSTxPhACP8NjaAnLEH6NoVJBZLUh",
+  "stateAccount": "BmqZtR7RetaALkfVp3Mu4ZQoKBrCJWTXZnHtciiZDPc2",
+  "stateRentLamports": 1398960,
+  "payer": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+  "transactions": [
+    {
+      "kind": "init",
+      "signature": "3Gt5ZsqH3D535q45mDxnBLv69wm18DjCS2doH1A6dvofz5KXEaF9G3ftzSEdVNJYvt6ruXEvrw7PiAEiU2hfLC72",
+      "explorerUrl": "https://explorer.solieum.com/tx/3Gt5ZsqH3D535q45mDxnBLv69wm18DjCS2doH1A6dvofz5KXEaF9G3ftzSEdVNJYvt6ruXEvrw7PiAEiU2hfLC72",
+      "slot": 3141,
+      "confirmationStatus": "confirmed",
+      "sentAt": "2027-01-01T08:10:14.215Z",
+      "detail": {
+        "lamports": 1398960,
+        "owner": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "total": "0",
+        "last": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "initialized": true
+      }
+    },
+    {
+      "kind": "checkIn(101)",
+      "signature": "27pYz6iEZjHpfjGjn7Y9LXkpYca8Pop6C1qfKjvYCFy4BJ9Gh77qg5Zvo5pAYnY3YcPuJnyZ3VHMCzRmbfcHm42T",
+      "explorerUrl": "https://explorer.solieum.com/tx/27pYz6iEZjHpfjGjn7Y9LXkpYca8Pop6C1qfKjvYCFy4BJ9Gh77qg5Zvo5pAYnY3YcPuJnyZ3VHMCzRmbfcHm42T",
+      "slot": 3142,
+      "confirmationStatus": "confirmed",
+      "sentAt": "2027-01-01T08:10:17.046Z",
+      "detail": {
+        "lamports": 1398960,
+        "owner": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "total": "1",
+        "last": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "initialized": true
+      }
+    },
+    {
+      "kind": "checkIn(202)",
+      "signature": "2wzwzLmwyBrv4ydtMDr81MLHoC8CkJ9kvySs5bN3v3vtMwMPJhczpmaYFnWp3qieMRUdeqgZWEobmFTJ9n3vJPsh",
+      "explorerUrl": "https://explorer.solieum.com/tx/2wzwzLmwyBrv4ydtMDr81MLHoC8CkJ9kvySs5bN3v3vtMwMPJhczpmaYFnWp3qieMRUdeqgZWEobmFTJ9n3vJPsh",
+      "slot": 3143,
+      "confirmationStatus": "confirmed",
+      "sentAt": "2027-01-01T08:10:24.801Z",
+      "detail": {
+        "lamports": 1398960,
+        "owner": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "total": "2",
+        "last": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "initialized": true
+      }
+    },
+    {
+      "kind": "checkIn(303)",
+      "signature": "4iHQgQ5m2kpZAo7nyRKFkj6kf4QctVLVPeczx4q5vMSa9Fn2ZsHkvd6DP48HCh7qAcQPtfz1YjWmoVe4kF3FxxRa",
+      "explorerUrl": "https://explorer.solieum.com/tx/4iHQgQ5m2kpZAo7nyRKFkj6kf4QctVLVPeczx4q5vMSa9Fn2ZsHkvd6DP48HCh7qAcQPtfz1YjWmoVe4kF3FxxRa",
+      "slot": 3144,
+      "confirmationStatus": "confirmed",
+      "sentAt": "2027-01-01T08:10:31.830Z",
+      "detail": {
+        "lamports": 1398960,
+        "owner": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "total": "3",
+        "last": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "initialized": true
+      }
+    },
+    {
+      "kind": "reset",
+      "signature": "JaiPwBfLnPJT9kFk2Dizk42f4avVJ9wUS4VRJJ5xLxbetiA6shjo7TVDix4bZyPwSWmMX81W7cWPJk7aXijMiJ9",
+      "explorerUrl": "https://explorer.solieum.com/tx/JaiPwBfLnPJT9kFk2Dizk42f4avVJ9wUS4VRJJ5xLxbetiA6shjo7TVDix4bZyPwSWmMX81W7cWPJk7aXijMiJ9",
+      "slot": 3145,
+      "confirmationStatus": "confirmed",
+      "sentAt": "2027-01-01T08:10:39.823Z",
+      "detail": {
+        "lamports": 1398960,
+        "owner": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "total": "0",
+        "last": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+        "initialized": true
+      }
+    }
+  ],
+  "startedAt": "2027-01-01T08:10:10.950Z",
+  "finishedAt": "2027-01-01T08:10:40.104Z",
+  "stateAccountUrl": "https://explorer.solieum.com/address/BmqZtR7RetaALkfVp3Mu4ZQoKBrCJWTXZnHtciiZDPc2",
+  "programUrl": "https://explorer.solieum.com/address/9CGdMW3WvjFWJ8fuHSTxPhACP8NjaAnLEH6NoVJBZLUh"
+}
