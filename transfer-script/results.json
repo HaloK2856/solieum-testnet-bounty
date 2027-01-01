@@ -1,0 +1,86 @@
+{
+  "network": "solieum-testnet-delta",
+  "chainId": 6666,
+  "rpc": "https://rpc.testnet.solieum.com/solana",
+  "explorer": "https://explorer.testnet.solieum.com",
+  "genesisHash": "5dPpzdE9tzTKZRXRkLEWezYDbchXdkd15bG2oCxTXH2U",
+  "startedAt": "2027-01-01T07:20:04.589Z",
+  "payer": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+  "startBalanceLamports": 100000000,
+  "transfers": [
+    {
+      "index": 1,
+      "signature": "4xvux4FZEDipAsCE3iX1kP9yu6JFZFranFMgnRmSNZXsukap6wgwa6bzAVJEN584aTETb53Uhhodz1WcWrU1WtHL",
+      "explorerUrl": "https://explorer.testnet.solieum.com/tx/4xvux4FZEDipAsCE3iX1kP9yu6JFZFranFMgnRmSNZXsukap6wgwa6bzAVJEN584aTETb53Uhhodz1WcWrU1WtHL",
+      "recipient": "EpLPqfFFXG7KrDUfbXMjAr6LULvGT2jkpfaxsUF7uUC2",
+      "amountLamports": 2000000,
+      "sentAt": "2027-01-01T07:20:04.965Z",
+      "confirmedAt": "2027-01-01T07:20:11.421Z",
+      "confirmationStatus": "confirmed",
+      "slot": 1330,
+      "recipientBalanceBefore": 0,
+      "recipientBalanceAfter": 2000000,
+      "payerBalanceAfter": 97995000
+    },
+    {
+      "index": 2,
+      "signature": "mMg6DHfTjNa384v1JVUXFDrq5DFCHp9RH2LHoiJXDm5yMUcKd73roQ4PsCSRCz9WVXAsLpfbsSXNWbevhxF3So2",
+      "explorerUrl": "https://explorer.testnet.solieum.com/tx/mMg6DHfTjNa384v1JVUXFDrq5DFCHp9RH2LHoiJXDm5yMUcKd73roQ4PsCSRCz9WVXAsLpfbsSXNWbevhxF3So2",
+      "recipient": "6aNfY8Jiqb3VJbEysvi29TY1SRQv9hK3tjjwa2FUSQVu",
+      "amountLamports": 2000000,
+      "sentAt": "2027-01-01T07:20:12.517Z",
+      "confirmedAt": "2027-01-01T07:20:16.263Z",
+      "confirmationStatus": "confirmed",
+      "slot": 1331,
+      "recipientBalanceBefore": 0,
+      "recipientBalanceAfter": 2000000,
+      "payerBalanceAfter": 95990000
+    },
+    {
+      "index": 3,
+      "signature": "1yfjhL3a4EEgikVhhB63tvMQDo8E4CWf3oUNTnMMvymtoFhM7oo2VWngaXpQjDvNDb7Ah93K6QSsw4LEry41QX9",
+      "explorerUrl": "https://explorer.testnet.solieum.com/tx/1yfjhL3a4EEgikVhhB63tvMQDo8E4CWf3oUNTnMMvymtoFhM7oo2VWngaXpQjDvNDb7Ah93K6QSsw4LEry41QX9",
+      "recipient": "YuM8YUqL6fSLi1hNJ7MzxcRkx6Cso4sfrUgQ1wrfLr5",
+      "amountLamports": 2000000,
+      "sentAt": "2027-01-01T07:20:16.989Z",
+      "confirmedAt": "2027-01-01T07:20:20.736Z",
+      "confirmationStatus": "confirmed",
+      "slot": 1332,
+      "recipientBalanceBefore": 0,
+      "recipientBalanceAfter": 2000000,
+      "payerBalanceAfter": 93985000
+    }
+  ],
+  "failure": {
+    "refused": true,
+    "tried": {
+      "from": "9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF",
+      "to": "GPYEtwrN5LJgMAoobu38kysvLqDyHg5oygQgdUDaUAwp",
+      "lamports": 1093985000,
+      "payerBalance": 93985000
+    },
+    "at": "2027-01-01T07:20:21.655Z",
+    "error": {
+      "message": "Simulation failed. \nMessage: Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1. \nLogs: \n[\n  \"Program 11111111111111111111111111111111 invoke [1]\",\n  \"Transfer: insufficient lamports 93980000, need 1093985000\",\n  \"Program 11111111111111111111111111111111 failed: custom program error: 0x1\"\n]. \nCatch the `SendTransactionError` and call `getLogs()` on it for full details.",
+      "name": "Error",
+      "code": null,
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Transfer: insufficient lamports 93980000, need 1093985000",
+        "Program 11111111111111111111111111111111 failed: custom program error: 0x1"
+      ],
+      "fields": [
+        "stack",
+        "message",
+        "signature",
+        "transactionMessage",
+        "transactionLogs"
+      ]
+    },
+    "payerBalanceBefore": 93985000,
+    "payerBalanceAfter": 93985000,
+    "feeCharged": 0
+  },
+  "endingBalanceLamports": 93985000,
+  "finishedAt": "2027-01-01T07:20:21.830Z"
+}
