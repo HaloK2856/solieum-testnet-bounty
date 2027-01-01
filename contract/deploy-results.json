@@ -11,6 +11,11 @@
   "elfBytes": 12080,
   "elfSha256": "bf43e67e7f387c5ea1981da93539679cb22e6cc8d2c39995227813f77ff96fdc",
   "transactions": [],
+  "deployTransaction": {
+    "signature": "GM3QucXU1khazqhF11vPX8AFgjmHPYXEPQP7icRXm3GJvNCGvzFg7ThuvD5qmuWoNZ4fzwo7T7ihoGnoFqZmVte",
+    "slot": 3140,
+    "explorerUrl": "https://explorer.solieum.com/tx/GM3QucXU1khazqhF11vPX8AFgjmHPYXEPQP7icRXm3GJvNCGvzFg7ThuvD5qmuWoNZ4fzwo7T7ihoGnoFqZmVte"
+  },
   "startedAt": "2027-01-01T08:07:22.979Z",
   "alreadyDeployed": true,
   "finishedAt": "2027-01-01T08:07:23.154Z",

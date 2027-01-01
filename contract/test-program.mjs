@@ -3,7 +3,8 @@
 //
 // The payment wallet here is the testnet-only faucet demo wallet from
 // transfer-script/payer.json; it is funded with test SEU from faucet.solieum.com.
-// The program itself was deployed from the owner's wallet in Cradle Studio.
+// The program itself was deployed with contract/deploy-program.mjs from the same
+// wallet, using the upgradeable BPF loader.
 //
 // Instructions (from the generated program in contract/build/src/lib.rs):
 //   accounts: [0] caller (signer), [1] state account (writable)
