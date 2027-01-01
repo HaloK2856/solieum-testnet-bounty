@@ -136,3 +136,27 @@ checks and subtracts from `pool` before dispatching the payment, and emits event
 ## Task 4 — friction report
 
 See [`friction-report.md`](friction-report.md).
+
+## Run it yourself
+
+Task 1, the testnet transfer script (chain 6666, Node 20+):
+
+```bash
+cd transfer-script
+npm install
+node transfer.mjs
+```
+
+Task 2, the devnet test client (chain 1111; sends Init, three checkIn and one reset to the
+deployed program — the payer in `transfer-script/payer.json` needs a little test SEU from
+<https://faucet.solieum.com/>):
+
+```bash
+cd contract
+npm install
+node test-program.mjs
+```
+
+Both also run in GitHub Actions: `.github/workflows/testnet-transfers.yml` and
+`.github/workflows/contract-test-txs.yml`.
+
