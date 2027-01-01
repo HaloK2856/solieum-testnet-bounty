@@ -47,6 +47,7 @@ jobs:
             git add contract/build/out/builder_log.so contract/build/out/builder_log.so.sha256 contract/build/out/build.log
             git diff --cached --quiet || {
               git commit -m "Build BuilderLog SBF program"
+              git pull --rebase origin "${GITHUB_REF_NAME}"
               git push
             }
           fi

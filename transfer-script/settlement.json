@@ -1,0 +1,58 @@
+{
+  "note": "Settlement details read from explorer.testnet.solieum.com (getTransactionDetail / getBatchDetail) for the three transfers in results.json.",
+  "network": "solieum-testnet-delta",
+  "chainId": 6666,
+  "transfers": [
+    {
+      "index": 1,
+      "signature": "4xvux4FZEDipAsCE3iX1kP9yu6JFZFranFMgnRmSNZXsukap6wgwa6bzAVJEN584aTETb53Uhhodz1WcWrU1WtHL",
+      "explorerTx": "https://explorer.testnet.solieum.com/tx/4xvux4FZEDipAsCE3iX1kP9yu6JFZFranFMgnRmSNZXsukap6wgwa6bzAVJEN584aTETb53Uhhodz1WcWrU1WtHL",
+      "block": 1330,
+      "explorerBlock": "https://explorer.testnet.solieum.com/block/1330",
+      "executedAt": "2027-01-01T07:20:05.095Z",
+      "batch": 1329,
+      "batchAccount": "5mHwLeqB47TQ7azVymWLf688qrzvQcd4Uz4bWvyQsvzq",
+      "commitmentSignature": "2Cf7aozv65QCdEcnDMRdygdsviNquLfkpQhCUJ1kVWSsv1Pu5taTuAdF3SY4LDQvxHMcBRuaBhMmaQ9PXVQMnf9y",
+      "solanaExplorer": "https://explorer.solana.com/tx/2Cf7aozv65QCdEcnDMRdygdsviNquLfkpQhCUJ1kVWSsv1Pu5taTuAdF3SY4LDQvxHMcBRuaBhMmaQ9PXVQMnf9y?cluster=devnet",
+      "solscan": "https://solscan.io/tx/2Cf7aozv65QCdEcnDMRdygdsviNquLfkpQhCUJ1kVWSsv1Pu5taTuAdF3SY4LDQvxHMcBRuaBhMmaQ9PXVQMnf9y?cluster=devnet",
+      "rootAccount": "3MpkV7S3bG77yrZ32iKLL9ampNYx6sDow8No2VNZ7Vi2",
+      "rootNumber": 1330,
+      "settlementState": "committed",
+      "challengeWindowSeconds": 172800
+    },
+    {
+      "index": 2,
+      "signature": "mMg6DHfTjNa384v1JVUXFDrq5DFCHp9RH2LHoiJXDm5yMUcKd73roQ4PsCSRCz9WVXAsLpfbsSXNWbevhxF3So2",
+      "explorerTx": "https://explorer.testnet.solieum.com/tx/mMg6DHfTjNa384v1JVUXFDrq5DFCHp9RH2LHoiJXDm5yMUcKd73roQ4PsCSRCz9WVXAsLpfbsSXNWbevhxF3So2",
+      "block": 1331,
+      "explorerBlock": "https://explorer.testnet.solieum.com/block/1331",
+      "executedAt": "2027-01-01T07:20:12.612Z",
+      "batch": 1330,
+      "batchAccount": "5BZGTXhmyG5wVxTkh5bMrkGN2HQ3SNyqEKnk2s5Dxrd5",
+      "commitmentSignature": "5oi56LoHP2hfz4hGpo3Uf8BCk44wMSTzXosTkVznfmWMbp9MQQX6tL6zwubZWuncMaXMWMaqgx56tvrnz36bvMHJ",
+      "solanaExplorer": "https://explorer.solana.com/tx/5oi56LoHP2hfz4hGpo3Uf8BCk44wMSTzXosTkVznfmWMbp9MQQX6tL6zwubZWuncMaXMWMaqgx56tvrnz36bvMHJ?cluster=devnet",
+      "solscan": "https://solscan.io/tx/5oi56LoHP2hfz4hGpo3Uf8BCk44wMSTzXosTkVznfmWMbp9MQQX6tL6zwubZWuncMaXMWMaqgx56tvrnz36bvMHJ?cluster=devnet",
+      "rootAccount": "9cPZEHV1EKeHbpdqNoW6c7zRbcqVGUqAUcgTQptRTBVt",
+      "rootNumber": 1331,
+      "settlementState": "committed",
+      "challengeWindowSeconds": 172800
+    },
+    {
+      "index": 3,
+      "signature": "1yfjhL3a4EEgikVhhB63tvMQDo8E4CWf3oUNTnMMvymtoFhM7oo2VWngaXpQjDvNDb7Ah93K6QSsw4LEry41QX9",
+      "explorerTx": "https://explorer.testnet.solieum.com/tx/1yfjhL3a4EEgikVhhB63tvMQDo8E4CWf3oUNTnMMvymtoFhM7oo2VWngaXpQjDvNDb7Ah93K6QSsw4LEry41QX9",
+      "block": 1332,
+      "explorerBlock": "https://explorer.testnet.solieum.com/block/1332",
+      "executedAt": "2027-01-01T07:20:17.123Z",
+      "batch": 1331,
+      "batchAccount": "6yum9HM631E1nKeMub3n39HUGW4VkXxReHQ8dbLJEFh9",
+      "commitmentSignature": "3nfrKtuPjtfVeDLJ6LJcYeQQ3ZNwGx17of2hoG3UAYrvzDLVLyX9LgqvU18R1wXAhx9Z5CkVZEn1nSR6VWHVQxjo",
+      "solanaExplorer": "https://explorer.solana.com/tx/3nfrKtuPjtfVeDLJ6LJcYeQQ3ZNwGx17of2hoG3UAYrvzDLVLyX9LgqvU18R1wXAhx9Z5CkVZEn1nSR6VWHVQxjo?cluster=devnet",
+      "solscan": "https://solscan.io/tx/3nfrKtuPjtfVeDLJ6LJcYeQQ3ZNwGx17of2hoG3UAYrvzDLVLyX9LgqvU18R1wXAhx9Z5CkVZEn1nSR6VWHVQxjo?cluster=devnet",
+      "rootAccount": "FsER3jvdRRigEMCskypYmEvzzKaR7SVCtt4rdykQiNjL",
+      "rootNumber": 1332,
+      "settlementState": "committed",
+      "challengeWindowSeconds": 172800
+    }
+  ]
+}

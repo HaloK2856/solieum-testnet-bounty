@@ -39,7 +39,38 @@ node transfer.mjs
 The run recorded in this repository is in [`transfer-script/results.json`](transfer-script/results.json).
 The GitHub Actions run that produced it is under the **Actions** tab.
 
-<!-- RESULTS-TASK-1 -->
+### The recorded run
+
+The workflow ran on 2027-01-01 at 07:20 UTC from the Actions tab. Payer:
+`9vGE4NgxRNKZ482yKiwwozrVtDdMHfcj73T5bbART8PF`, starting with 0.1 test SOL from the
+testnet faucet.
+
+| # | Time (UTC) | Amount | Solieum transaction | Block | Settlement on Solana |
+|---|---|---|---|---|---|
+| 1 | 07:20:05 | 0.002 SOL | [4xvux4FZ…WrU1WtHL](https://explorer.testnet.solieum.com/tx/4xvux4FZEDipAsCE3iX1kP9yu6JFZFranFMgnRmSNZXsukap6wgwa6bzAVJEN584aTETb53Uhhodz1WcWrU1WtHL) | [1330](https://explorer.testnet.solieum.com/block/1330) | [Solana Explorer](https://explorer.solana.com/tx/2Cf7aozv65QCdEcnDMRdygdsviNquLfkpQhCUJ1kVWSsv1Pu5taTuAdF3SY4LDQvxHMcBRuaBhMmaQ9PXVQMnf9y?cluster=devnet) · [Solscan](https://solscan.io/tx/2Cf7aozv65QCdEcnDMRdygdsviNquLfkpQhCUJ1kVWSsv1Pu5taTuAdF3SY4LDQvxHMcBRuaBhMmaQ9PXVQMnf9y?cluster=devnet) |
+| 2 | 07:20:12 | 0.002 SOL | [mMg6DHfT…hvxF3So2](https://explorer.testnet.solieum.com/tx/mMg6DHfTjNa384v1JVUXFDrq5DFCHp9RH2LHoiJXDm5yMUcKd73roQ4PsCSRCz9WVXAsLpfbsSXNWbevhxF3So2) | [1331](https://explorer.testnet.solieum.com/block/1331) | [Solana Explorer](https://explorer.solana.com/tx/5oi56LoHP2hfz4hGpo3Uf8BCk44wMSTzXosTkVznfmWMbp9MQQX6tL6zwubZWuncMaXMWMaqgx56tvrnz36bvMHJ?cluster=devnet) · [Solscan](https://solscan.io/tx/5oi56LoHP2hfz4hGpo3Uf8BCk44wMSTzXosTkVznfmWMbp9MQQX6tL6zwubZWuncMaXMWMaqgx56tvrnz36bvMHJ?cluster=devnet) |
+| 3 | 07:20:17 | 0.002 SOL | [1yfjhL3a…ry41QX9](https://explorer.testnet.solieum.com/tx/1yfjhL3a4EEgikVhhB63tvMQDo8E4CWf3oUNTnMMvymtoFhM7oo2VWngaXpQjDvNDb7Ah93K6QSsw4LEry41QX9) | [1332](https://explorer.testnet.solieum.com/block/1332) | [Solana Explorer](https://explorer.solana.com/tx/3nfrKtuPjtfVeDLJ6LJcYeQQ3ZNwGx17of2hoG3UAYrvzDLVLyX9LgqvU18R1wXAhx9Z5CkVZEn1nSR6VWHVQxjo?cluster=devnet) · [Solscan](https://solscan.io/tx/3nfrKtuPjtfVeDLJ6LJcYeQQ3ZNwGx17of2hoG3UAYrvzDLVLyX9LgqvU18R1wXAhx9Z5CkVZEn1nSR6VWHVQxjo?cluster=devnet) |
+
+Each row's Solana links are the block's "Settlement to Solana" commitment transaction: the
+batch is published and the state root committed in one Solana devnet transaction. The three
+blocks settled within seconds and are in state `committed` (the 48-hour challenge window was
+still open when this was written). The raw receipts are in
+[`transfer-script/results.json`](transfer-script/results.json) and the settlement details read
+from the testnet explorer are in [`transfer-script/settlement.json`](transfer-script/settlement.json).
+
+The deliberately failing transaction asked to transfer **1.093985 SOL** from a wallet holding
+0.093985 SOL. Solieum refused it at submit with the System Program's own error:
+
+```
+Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1.
+Program 11111111111111111111111111111111 invoke [1]
+Transfer: insufficient lamports 93980000, need 1093985000
+Program 11111111111111111111111111111111 failed: custom program error: 0x1
+```
+
+The payer's balance was 93,985,000 lamports before the attempt and 93,985,000 after:
+**0 lamports charged, no on-chain signature**. The full error object is in
+`results.json` under `failure`.
 
 ## Task 2 — BuilderLog contract (CradleScript)
 

@@ -1,0 +1,58 @@
+name: contract-test-txs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "contract/test-program.mjs"
+      - "contract/package.json"
+      - "contract/program-id.txt"
+      - ".github/workflows/contract-test-txs.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contract
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Check for program-id.txt
+        id: gate
+        run: |
+          if [ -f program-id.txt ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+            echo "contract/program-id.txt not committed yet; skipping."
+          fi
+
+      - name: Send BuilderLog test transactions on devnet 1111
+        if: steps.gate.outputs.run == 'yes'
+        run: node test-program.mjs
+
+      - name: Commit test-results.json
+        if: always()
+        working-directory: .
+        run: |
+          if [ -f contract/test-results.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add contract/test-results.json
+            git diff --cached --quiet || {
+              git commit -m "Record BuilderLog devnet test transactions"
+              git pull --rebase origin "${GITHUB_REF_NAME}"
+              git push
+            }
+          fi

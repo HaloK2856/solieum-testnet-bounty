@@ -7,7 +7,6 @@ on:
       - "transfer-script/transfer.mjs"
       - "transfer-script/package.json"
       - "transfer-script/payer.json"
-      - ".github/workflows/testnet-transfers.yml"
 
 permissions:
   contents: write
@@ -41,6 +40,7 @@ jobs:
             git add transfer-script/results.json
             git diff --cached --quiet || {
               git commit -m "Record testnet transfer run"
+              git pull --rebase origin "${GITHUB_REF_NAME}"
               git push
             }
           fi
